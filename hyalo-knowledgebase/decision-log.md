@@ -7048,6 +7048,11 @@ changes only when a command, default or exit code it states changes. Claims
 stay in the claims paragraph and the skill's pitfalls; details live in
 `--help` and this log.
 
+**Amended 2026-12-13 (prompt audit), location.** The claims paragraph now sits
+directly below the `<!-- hyalo:end -->` marker rather than inside it: `init
+--claude` regenerates the marked block from its three-line template, so text
+inside the markers did not survive a rerun.
+
 ## DEC-348: A wikilink's inner text is read from the original line (2026-10-04)
 
 **Decision.** The scanner still blanks inline code spans before it looks for

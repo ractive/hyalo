@@ -135,7 +135,7 @@ each surface that describes it in the same PR (DEC-347).
 | Knowledgebase rule (installed by `init --claude`) | `crates/hyalo-cli/templates/rule-knowledgebase.md` | `check-jq-recipes` |
 | Pi skill | `pi-package/skills/hyalo/SKILL.md` | `check-pi-package-sync` against its vendored twin in `crates/hyalo-cli/templates/pi/`, `check-bundled-skills`, `check-jq-recipes` |
 | Codex skill | `plugins/hyalo/skills/hyalo/SKILL.md` | `check-codex-package` against its vendored twin in `crates/hyalo-cli/templates/codex/` |
-| Behaviour claims paragraph | the `<!-- hyalo:start -->` … `<!-- hyalo:end -->` block of `.claude/CLAUDE.md` | `check-jq-recipes` |
+| Behaviour claims paragraph | `.claude/CLAUDE.md`, directly below the `<!-- hyalo:end -->` marker (`init --claude` regenerates the marked block) | `check-jq-recipes` |
 | User docs | `README.md`, `docs/*.md` | `check-jq-recipes` (DEC-346); `docs/ci.md`'s OKF block is executed |
 | Contributor guide | `CLAUDE.md` | `check-jq-recipes` (DEC-346) |
 | Knowledgebase docs | `hyalo-knowledgebase/docs/*.md` | `check-jq-recipes` (DEC-346), `hyalo lint --strict` |
