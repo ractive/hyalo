@@ -42,7 +42,7 @@ const PI_PACKAGE_JSON_CONTENT: &str = include_str!("../../templates/pi/package.j
 
 const PI_INSTALL_HINT: &str = "tip: to get extension and skill updates automatically, install the pi package instead: pi install git:github.com/ractive/hyalo";
 
-const CLAUDE_MD_HINT: &str = "Use `hyalo` CLI (not Read/Grep/Glob) for all markdown knowledgebase operations.\n\
+const CLAUDE_MD_HINT: &str = "Use `hyalo` CLI for the markdown knowledgebase operations it covers (search, frontmatter, tags, tasks, links, moves, lint). Use Read, Edit and Write directly for body prose changes, new files, and anything hyalo does not cover.\n\
 Examples: `hyalo find --property status=planned --format text`, `hyalo find \"search text\"`, `hyalo find --property 'title~=pattern'`.\n\
 Run `hyalo --help` for usage. Use `--format text` for compact LLM-friendly output.";
 

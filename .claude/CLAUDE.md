@@ -1,5 +1,7 @@
 <!-- hyalo:start -->
-Use `hyalo` CLI (not Read/Grep/Glob) for all markdown knowledgebase operations.
+Use `hyalo` CLI for the markdown knowledgebase operations it covers (search, frontmatter, tags, tasks, links, moves, lint). Use Read, Edit and Write directly for body prose changes, new files, and anything hyalo does not cover.
+Examples: `hyalo find --property status=planned --format text`, `hyalo find "search text"`, `hyalo find --property 'title~=pattern'`.
+Run `hyalo --help` for usage. Use `--format text` for compact LLM-friendly output.
 <!-- hyalo:end -->
 Examples: `hyalo find --property status=planned`, `hyalo find "search text"`, `hyalo lint` (add `--strict` to fail on missing-type / undeclared-property warnings and HYALO003/004/006/007/008), `hyalo types list`.
 Run `hyalo --help` for usage. Output format auto-detects (text on terminals, json when piped); pass `--format text`/`--format json` to override.

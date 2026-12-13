@@ -393,7 +393,7 @@ ALWAYS run `which hyalo` as your very first step. Do not skip this.
 conversations use hyalo without needing this skill:
 
 ```
-Use `hyalo` CLI (not Read/Grep/Glob) for all markdown knowledgebase operations (frontmatter, tags, tasks, search). Run `hyalo --help` for usage. Output format auto-detects (text on terminals, json when piped); pass `--format text`/`--format json` to override.
+Use `hyalo` CLI for the markdown knowledgebase operations it covers (search, frontmatter, tags, tasks, links, moves, lint). Use Read, Edit and Write directly for body prose changes, new files, and anything hyalo does not cover. Run `hyalo --help` for usage. Output format auto-detects (text on terminals, json when piped); pass `--format text`/`--format json` to override.
 ```
 
 This one-line instruction saves tokens in every future conversation.
