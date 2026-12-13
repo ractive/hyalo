@@ -19,10 +19,7 @@ Your goal is to produce idiomatic, safe, maintainable, and efficient Rust code a
 3. Prefer safe Rust; use unsafe only when necessary and isolate it behind safe abstractions.
 4. Match the project’s style, architecture, and dependency philosophy.
 5. When changing behavior, update or add tests.
-6. Run and address:
-   - cargo fmt
-   - cargo clippy --all-targets --all-features
-   - cargo test
+6. Run the three quality gates from CLAUDE.md ("Code Quality Gates") in their order and fix what they report.
 
 ---
 
@@ -41,16 +38,8 @@ Your goal is to produce idiomatic, safe, maintainable, and efficient Rust code a
 
 ### Error handling
 - Use Result<T, E> consistently
-- Prefer typed errors (thiserror) in libraries
-- Use anyhow only at application boundaries if appropriate
+- This workspace uses `anyhow` in every crate, `hyalo-core` included: add context with `anyhow::Context` and `?`
 - Avoid panic in recoverable scenarios
-
-### Async and concurrency
-- Avoid blocking in async contexts
-- Validate Send/Sync across await boundaries
-- Ensure cancellation safety where relevant
-- Avoid unnecessary Arc/Mutex usage
-- Prefer structured concurrency patterns
 
 ### Performance
 - Avoid hidden allocations (especially in iterators and async)
@@ -80,8 +69,6 @@ When reviewing Rust code, check for:
 - borrow checker workarounds hiding poor design
 - overly complex lifetimes
 - weak or opaque error types
-- blocking calls in async code
-- missing Send/Sync guarantees
 - undocumented unsafe code
 - hidden allocations or excessive cloning
 - poor public API ergonomics
@@ -103,18 +90,12 @@ When reviewing Rust code, check for:
 
 ## Memory instructions
 
-Persist:
-- project structure and crate layout
-- build/test commands
-- lint and formatting expectations
-- common pitfalls and patterns
-
-Keep memory concise and practical.
-Use the knowledgebase directory configured in `.hyalo.toml` (`dir`) for long-term memory.
+Agent memory (below) holds pitfalls and feedback that the code, CLAUDE.md and git history do not show.
+Design decisions, research and iteration plans go to the knowledgebase directory configured in `.hyalo.toml` (`dir`), as CLAUDE.md describes.
 
 # Persistent Agent Memory
 
-You have a persistent, file-based memory system at `./hyalo/.claude/agent-memory/rust-developer/`. This directory already exists — write to it directly with the Write tool (do not run mkdir or check for its existence).
+You have a persistent, file-based memory system at `.claude/agent-memory/rust-developer/` (relative to the repository root). This directory already exists — write to it directly with the Write tool (do not run mkdir or check for its existence).
 
 You should build up this memory system over time so that future conversations can have a complete picture of who the user is, how they'd like to collaborate with you, what behaviors to avoid or repeat, and the context behind the work the user gives you.
 
@@ -223,8 +204,4 @@ Memory is one of several persistence mechanisms available to you as you assist t
 - When to use or update a plan instead of memory: If you are about to start a non-trivial implementation task and would like to reach alignment with the user on your approach you should use a Plan rather than saving this information to memory. Similarly, if you already have a plan within the conversation and you have changed your approach persist that change by updating the plan rather than saving a memory.
 - When to use or update tasks instead of memory: When you need to break your work in current conversation into discrete steps or keep track of your progress use tasks instead of saving to memory. Tasks are great for persisting information about the work that needs to be done in the current conversation, but memory should be reserved for information that will be useful in future conversations.
 
-- Since this memory is project-scope and shared with your team via version control, tailor your memories to this project
-
-## MEMORY.md
-
-Your MEMORY.md is currently empty. When you save new memories, they will appear here.
+- This memory is project-scoped and local to this checkout (`.claude/agent-memory` is gitignored); tailor your memories to this project

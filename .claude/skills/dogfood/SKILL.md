@@ -19,8 +19,8 @@ try edge cases that occur to you naturally.
 ## Phase 1: Prepare
 
 1. **Build and install from source, then prove the `hyalo` on PATH is this tree**. The PATH
-   binary is a cargo install and goes stale silently: on 2026-09-04 it was three days and eleven
-   PRs behind `target/release/hyalo`, and a DEC-284 check against it nearly got filed as a bug.
+   binary is a cargo install and goes stale silently, and a check against a stale binary reads
+   as a bug that is not there.
    ```bash
    cargo build --release
    cargo install --path crates/hyalo-cli --target-dir target --force --locked
@@ -52,7 +52,7 @@ try edge cases that occur to you naturally.
    ```
    Read the most recent reports and collect any bugs marked as found (not yet verified fixed).
 5. **Pick target knowledgebases**: Use a mix of:
-   - **Own KB** (`hyalo-knowledgebase/`, ~250 files) — well-structured, has schemas/views
+   - **Own KB** (`hyalo-knowledgebase/`) — well-structured, has schemas/views
    - **MDN Web Docs** (`../mdn/files/en-us/`, ~14K files) — large, stress-tests performance
    - **GitHub Docs** (`../docs/content/`, ~3.5K files) — complex nested YAML frontmatter
    - **VS Code Docs** (`../vscode/`, ~1K files) — mid-size, different structure
