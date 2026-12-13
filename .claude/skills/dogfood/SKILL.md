@@ -6,7 +6,7 @@ description: >
   assess UX, measure performance, and write a structured report. Use this skill whenever
   the user says /dogfood, "dogfood", "run a dogfood session", "test hyalo against real data",
   or wants to exercise hyalo on real knowledgebases to find issues.
-user_invocable: true
+user-invocable: true
 ---
 
 # Dogfood Session
