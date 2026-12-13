@@ -1,5 +1,5 @@
 <!-- hyalo:start -->
-Use `hyalo` CLI for the markdown knowledgebase operations it covers (search, frontmatter, tags, tasks, links, moves, lint). Use Read, Edit and Write directly for body prose changes, new files, and anything hyalo does not cover.
+Use `hyalo` CLI for the markdown knowledgebase operations it covers (search, frontmatter, tags, tasks, links, moves, lint, new notes from a schema type with `hyalo new`). Use Read, Edit and Write directly for body prose changes, other new files, and anything hyalo does not cover.
 Examples: `hyalo find --property status=planned --format text`, `hyalo find "search text"`, `hyalo find --property 'title~=pattern'`.
 Run `hyalo --help` for usage. Use `--format text` for compact LLM-friendly output.
 <!-- hyalo:end -->

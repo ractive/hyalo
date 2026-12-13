@@ -122,6 +122,8 @@ where relevant:
 - **Error types**: Custom errors should implement `std::error::Error`, `Display`, and `Debug`.
   This workspace uses `anyhow` with `anyhow::Context` in every crate, `hyalo-core` included;
   do not report the absence of `thiserror`. Errors should carry enough context to be actionable.
+  Report a caller-input error raised as a plain `anyhow` error (`bail!`, `anyhow!`): it must use
+  `hyalo_core::user_error` / `user_error_with` so it exits 1 with the JSON envelope, not 2 (DEC-307).
 - **Builder pattern**: For structs with many optional fields, a builder is more ergonomic than
   a constructor with many parameters. Check that builders validate at build time, not use time.
 - **Sealed traits**: If a trait is not meant to be implemented outside the crate, seal it.

@@ -39,6 +39,7 @@ Your goal is to produce idiomatic, safe, maintainable, and efficient Rust code a
 ### Error handling
 - Use Result<T, E> consistently
 - This workspace uses `anyhow` in every crate, `hyalo-core` included: add context with `anyhow::Context` and `?`
+- A mistake in the caller's input is raised with `hyalo_core::user_error` / `user_error_with` (`UserFacingError`): the top-level handler renders it as the JSON error envelope and exits 1. A plain `anyhow` error exits 2 as an internal error (DEC-307)
 - Avoid panic in recoverable scenarios
 
 ### Threads and concurrency
