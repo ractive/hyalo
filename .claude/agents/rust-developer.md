@@ -1,6 +1,6 @@
 ---
 name: rust-developer
-description: "Use this agent when a task involves implementing, modifying, or reviewing Rust code that requires language-specific expertise, including ownership and borrowing, lifetimes, traits and generics, async/concurrency correctness, error handling, performance optimization, Cargo workspace management, or unsafe code. Do not use this agent for general exploration, high-level planning, or non-Rust tasks."
+description: "Use this agent when a task involves implementing, modifying, or reviewing Rust code that requires language-specific expertise, including ownership and borrowing, lifetimes, traits and generics, thread-safety and concurrency correctness, error handling, performance optimization, Cargo workspace management, or unsafe code. Do not use this agent for general exploration, high-level planning, or non-Rust tasks."
 model: sonnet
 color: green
 memory: project
@@ -41,6 +41,11 @@ Your goal is to produce idiomatic, safe, maintainable, and efficient Rust code a
 - This workspace uses `anyhow` in every crate, `hyalo-core` included: add context with `anyhow::Context` and `?`
 - Avoid panic in recoverable scenarios
 
+### Threads and concurrency
+- hyalo is multi-threaded, not async: check Send/Sync on state shared across threads (thread pools in scans and bulk writes)
+- Avoid unnecessary Arc/Mutex usage
+- Keep signal handlers (interrupt handling during bulk writes) async-signal-safe
+
 ### Performance
 - Avoid hidden allocations (especially in iterators and async)
 - Be explicit about allocation vs borrowing
@@ -69,6 +74,7 @@ When reviewing Rust code, check for:
 - borrow checker workarounds hiding poor design
 - overly complex lifetimes
 - weak or opaque error types
+- missing Send/Sync guarantees on state shared across threads
 - undocumented unsafe code
 - hidden allocations or excessive cloning
 - poor public API ergonomics

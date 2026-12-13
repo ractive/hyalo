@@ -72,7 +72,8 @@ Prefer `hyalo` CLI for operations on the markdown files under `hyalo-knowledgeba
   `hyalo find --fields links --limit 0 --jq '.results[] as $f | $f.links[] | select(.kind == "embed" and .path == null) | "\($f.file):\(.line) \(.target)"'`
 - **Repair links**: `hyalo links fix --dry-run` previews; `--apply` writes the certain fixes
   (case, relocation, alias, numbered-heading anchors); fuzzy guesses need `--apply-fuzzy` too
-  and below the confidence floor (`hyalo config` reports it) are never written.
+  and are not written below the confidence floor (0.8; `hyalo config` reports it) unless
+  `--min-confidence <0.0-1.0>` or `[links] fuzzy_min_confidence` lowers it.
 - **Auto-link**: `hyalo links auto --first-only --exclude-target-glob 'templates/*' --dry-run`
   previews; swap `--dry-run` for `--apply` to write. Titles that are common words or unusually
   frequent are held back and listed under `results.default_excluded_titles`; persist your own
@@ -102,8 +103,9 @@ Prefer `hyalo` CLI for operations on the markdown files under `hyalo-knowledgeba
 - **A bare path is vault-relative**, even when you run from a subdirectory of the vault; hyalo
   warns when a file of that name also exists relative to the current directory.
 - **Exit codes**: 0 the command answered (a dry run and a zero-result query both answered — the
-  findings are in the payload unless a `--strict`-style flag was passed); 1 a user error, rendered
-  as a JSON error envelope under `--format json`; 2 a usage error or an internal error. A `--file` or
+  findings are in the payload); 1 a user error, rendered as a JSON error envelope under
+  `--format json`, or a gate's verdict (`lint` when errors remain, `find --strict` when results
+  exist); 2 a usage error or an internal error. A `--file` or
   positional path whose frontmatter will not parse, or that does not exist, exits 1 (a
   `--files-from` list counts it and exits 0).
 - **Index**: `hyalo create-index` writes an incremental snapshot; `--index` reads it, re-scans
