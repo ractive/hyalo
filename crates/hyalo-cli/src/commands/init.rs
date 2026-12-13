@@ -2635,6 +2635,26 @@ mod tests {
     }
 
     #[test]
+    fn run_init_rule_names_the_vault_dir_in_its_prose() {
+        // The rule file lives in `.claude/rules/`, so "this directory" names
+        // nothing: the sentence that scopes the rule has to carry the vault dir.
+        let tmp = tempfile::TempDir::new().unwrap();
+
+        run_init_in(Some("my-notes"), true, false, None, tmp.path()).unwrap();
+
+        let rule_content = fs::read_to_string(
+            tmp.path()
+                .join(".claude")
+                .join("rules")
+                .join("knowledgebase.md"),
+        )
+        .unwrap();
+        assert!(rule_content.contains("the markdown files under `my-notes/`"));
+        assert!(!rule_content.contains("in this directory"));
+        assert!(!rule_content.contains("hyalo-knowledgebase"));
+    }
+
+    #[test]
     fn upsert_managed_section_inverted_markers_treated_as_absent() {
         // End marker appears before start marker (malformed file) — must not
         // produce garbled output; instead treat as absent and append.

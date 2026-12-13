@@ -17,7 +17,7 @@ FIND 101 -- PATTERN is a query language; structure is a flag:
   structure is selected with flags: --title --tag --glob --section --property
 ```
 
-Prefer `hyalo` CLI for operations on files in this directory:
+Prefer `hyalo` CLI for operations on the markdown files under `hyalo-knowledgebase/`:
 - **Read the CLI's own help before guessing a flag**: `hyalo -h` lists every command grouped by
   intent, one line each; `hyalo <cmd> -h` is one screen for one command; `hyalo <cmd> --help` is the
   full syntax reference (operators, sort keys, `--fields` values, output shapes, cookbook).
