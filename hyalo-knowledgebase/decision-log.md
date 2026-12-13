@@ -7039,6 +7039,15 @@ which this decision does not introduce.
 claims paragraph: the three texts address different readers and differ in
 length by design.
 
+**Amended 2026-12-13 (prompt audit).** The knowledgebase rule is no longer one
+of the copies. It loads into every session that touches a vault file in every
+project that ran `init --claude`, and restating each claim there had grown it
+to 60 KB of decision ids, iteration numbers and benchmark figures. It now holds
+command guidance and behaviour that surprises an agent, in present tense; it
+changes only when a command, default or exit code it states changes. Claims
+stay in the claims paragraph and the skill's pitfalls; details live in
+`--help` and this log.
+
 ## DEC-348: A wikilink's inner text is read from the original line (2026-10-04)
 
 **Decision.** The scanner still blanks inline code spans before it looks for

@@ -148,9 +148,13 @@ wrong in the other two until someone edits them. Run `just sync-pi-package`
 or `just sync-codex-package` after editing a Pi or Codex skill.
 
 The claims paragraph in `.claude/CLAUDE.md` is the canonical summary of
-behaviour decisions. The knowledgebase rule and the pitfalls section of the
-Claude skill restate parts of it for agents; when a claim changes, edit all
-three in the same PR (DEC-347). `check-jq-recipes` executes every
+behaviour decisions. The pitfalls section of the Claude skill restates parts
+of it for agents; when a claim changes, edit both in the same PR (DEC-347).
+The knowledgebase rule is not a third copy (DEC-347, amended 2026-12-13): it
+loads into every session that touches a vault file, so it holds only command
+guidance and behaviour that surprises an agent, in present tense, without
+decision ids, iteration numbers or benchmark figures. Edit it only when a
+command, default or exit code it states changes. `check-jq-recipes` executes every
 documented hyalo command carrying `--jq` in these documents and refuses a mutating recipe without
 `--dry-run` or a filter reading `.hints` (always `[]` under `--jq`, DEC-313).
 It does not check plain, non-`--jq` examples, so keep `--dry-run` on mutating
