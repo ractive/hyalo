@@ -57,23 +57,27 @@ This is often the highest-impact finding category because leaked secrets can be 
 
 Focus on patterns that create real vulnerabilities in this specific codebase, not generic Rust safety advice.
 
+hyalo is a local CLI with no network client: its inputs are command-line arguments, the vault's
+markdown files, `.hyalo.toml`, the `.hyalo-index` snapshot and `--jq` filters.
+
 **Input validation & injection:**
-- CLI arguments passed to shell commands, URLs, or file paths without sanitization
-- Path traversal: can user-supplied `--path`, `--file`, `--remote_path` etc. escape intended directories? (e.g., `../../etc/passwd`)
-- URL construction: are user inputs interpolated into URLs without encoding? Pay special attention to hostname construction — if a user-supplied value becomes part of a domain name, an attacker can redirect requests (and credentials) to their own server
+- CLI arguments passed to shell commands or file paths without sanitization
+- Path traversal: can `--file`, `--to`, `--files-from` entries, `--index-file`, a link target that
+  `mv`/`links fix` rewrites, or `dir` in `.hyalo.toml` reach outside the vault? (e.g., `../../etc/passwd`)
+- Symlinks: does a vault scan, a write, or an `init`/`deinit` install step follow a symlink out of
+  the vault or project?
+- Untrusted vault content: can a crafted note, `.hyalo.toml` or `.hyalo-index` crash hyalo, make it
+  allocate without bound, or steer a write to another file?
+- `--jq`: the filter runs in an embedded jq engine in a child process — do its time, size and
+  memory limits hold, and can a filter touch the file system?
 - Does the CLI accept `--format json` or similar that could be used for output injection?
 
-**Authentication & credential handling:**
-- Are API keys logged, included in error messages, or written to disk?
-- Could debug output (`--debug` flag) leak credentials in HTTP headers?
-- Are credentials held in memory longer than necessary?
-- Is there any credential caching that could leave secrets on disk?
-
 **Unsafe code:**
-- Any `unsafe` blocks — are they actually necessary? Is the safety invariant documented?
+- Any `unsafe` blocks (the `libc` / `windows-sys` calls among them) — are they actually necessary?
+  Is the safety invariant documented?
 
 **Error handling:**
-- Do error messages leak internal paths, server responses, or credential fragments?
+- Do error messages leak paths or content from outside the vault?
 - Are panics possible from user input (unwrap on user-controlled data)?
 
 **Dependency concerns:**
@@ -85,22 +89,20 @@ Focus on patterns that create real vulnerabilities in this specific codebase, no
 Think like an attacker who has access to this CLI tool. What could they do that the developer didn't intend?
 
 **Destructive operations:**
-- Are delete operations (purge, rm, delete) protected by confirmation prompts?
-- Can `--yes` / `-y` flag be used to bypass all safety checks in scripts?
-- Is there rate limiting or batch-size limits on destructive operations?
-- Does the delete confirmation distinguish between files and directories (recursive delete)?
+- Which writes (bulk `set`/`append`/`remove`, `mv`, `links fix`, `lint --fix`, renames) can rewrite
+  many notes without a preview, and does every one offer `--dry-run`?
+- Can an interrupted or failed bulk write leave a note truncated or empty, or temp files behind?
+- Does `deinit` remove only the files `init` installed?
 
 **Local file system risks:**
-- Can download commands write to arbitrary paths? (overwriting ~/.ssh/authorized_keys, etc.)
-- Can upload commands read arbitrary local files? (exfiltrating /etc/passwd to cloud storage)
-- Are there symlink-following risks?
-
-**Privilege escalation:**
-- Could a low-privilege API key be used to discover or access resources it shouldn't?
+- Can any command write to an arbitrary path outside the vault or project? (overwriting
+  ~/.ssh/authorized_keys, etc.)
+- Can any command read an arbitrary local file and echo it? (e.g. through `--files-from` or a
+  link target)
 
 **Supply chain:**
 - Could malicious shell completions be generated?
-- Are there code paths where external data (API responses) influences local file operations?
+- Are there code paths where vault content influences which files are written?
 
 ### 4. Configuration & Infrastructure
 

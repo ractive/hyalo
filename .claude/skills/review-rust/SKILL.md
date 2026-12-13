@@ -2,7 +2,7 @@
 name: review-rust
 description: >
   Perform critical Rust code reviews covering correctness, edition 2024 compliance, error
-  handling, API design, async pitfalls, and dependency hygiene. ALWAYS use this skill when the
+  handling, API design, and dependency hygiene. ALWAYS use this skill when the
   user wants to review, audit, or critically evaluate Rust code — whether that's a PR diff,
   a specific crate or module, a cross-cutting concern like error handling, or the whole
   codebase. This includes requests to "review my changes", "check this code", "audit for best
@@ -120,8 +120,10 @@ where relevant:
   `Debug` (almost always), `Clone`, `PartialEq`, `Eq`, `Hash`, `Display` (for user-facing
   types), `Default` (when a sensible default exists), `Send + Sync` (when possible).
 - **Error types**: Custom errors should implement `std::error::Error`, `Display`, and `Debug`.
-  Use `thiserror` for library errors, `anyhow` for application errors. Error variants should
-  carry enough context to be actionable.
+  This workspace uses `anyhow` with `anyhow::Context` in every crate, `hyalo-core` included;
+  do not report the absence of `thiserror`. Errors should carry enough context to be actionable.
+  Report a caller-input error raised as a plain `anyhow` error (`bail!`, `anyhow!`): it must use
+  `hyalo_core::user_error` / `user_error_with` so it exits 1 with the JSON envelope, not 2 (DEC-307).
 - **Builder pattern**: For structs with many optional fields, a builder is more ergonomic than
   a constructor with many parameters. Check that builders validate at build time, not use time.
 - **Sealed traits**: If a trait is not meant to be implemented outside the crate, seal it.
@@ -149,26 +151,7 @@ Poor error handling is the #1 source of production incidents in Rust services.
 - **`Box<dyn Error>`**: Fine for quick prototypes, but in published APIs it prevents callers
   from matching on specific error types. Prefer concrete error types.
 
-### 6. Async Code
-
-Async Rust has unique pitfalls beyond what the compiler catches.
-
-- **Holding locks across `.await`**: A `MutexGuard` held across an await point blocks the
-  executor. Use `tokio::sync::Mutex` if you must hold across awaits, or restructure to drop
-  the guard before awaiting.
-- **Blocking in async context**: `std::fs`, `std::thread::sleep`, CPU-heavy computation in
-  async tasks starve the executor. Use `tokio::fs`, `tokio::time::sleep`,
-  `tokio::task::spawn_blocking`.
-- **`Send` bounds**: If the future needs to be `Send` (most executors require this), all types
-  held across await points must be `Send`. Watch for `Rc`, `Cell`, `RefCell`.
-- **Cancellation safety**: When a future is dropped (e.g., in `tokio::select!`), is the
-  operation left in a consistent state? Partial writes, half-sent messages, leaked resources.
-- **Unnecessary `async`**: If a function doesn't actually await anything, it shouldn't be async.
-  The async machinery adds overhead.
-- **Spawning too many tasks**: `tokio::spawn` per request is fine; `tokio::spawn` per item in
-  a large collection might exhaust memory. Consider `FuturesUnordered` or `buffer_unordered`.
-
-### 7. Performance
+### 6. Performance
 
 Only flag performance issues that are likely to matter. Micro-optimizations in cold paths are
 noise.
@@ -185,7 +168,7 @@ noise.
   `#[serde(rename_all = "camelCase")]`, skip unnecessary fields, use `#[serde(default)]`
   judiciously.
 
-### 8. Dependencies and Cargo.toml
+### 7. Dependencies and Cargo.toml
 
 - **Edition field**: Must be `edition = "2024"` in `Cargo.toml`. Flag if missing or outdated.
 - **Dependency versions**: Are versions pinned appropriately? Workspace dependencies should use
@@ -201,7 +184,7 @@ noise.
 - **Crate audit**: Are any dependencies unmaintained, known-vulnerable, or from untrusted
   sources? Consider `cargo audit` and `cargo deny` checks.
 
-### 9. Testing
+### 8. Testing
 
 - **Coverage of critical paths**: Are the happy path, error paths, and edge cases tested?
   Untested error handling is as bad as no error handling.
@@ -213,7 +196,7 @@ noise.
   boundary at the right level? Too fine-grained mocking tests implementation details, not
   behavior.
 
-### 10. Documentation
+### 9. Documentation
 
 Only flag missing documentation that would actually help someone. Don't demand docs on every
 private helper.
@@ -227,7 +210,7 @@ private helper.
 - **Errors section**: If a function returns `Result`, document the error conditions with
   `/// # Errors`.
 
-### 11. Tooling Checks
+### 10. Tooling Checks
 
 As part of the review, run these tools and incorporate their output:
 

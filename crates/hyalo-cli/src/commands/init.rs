@@ -42,7 +42,7 @@ const PI_PACKAGE_JSON_CONTENT: &str = include_str!("../../templates/pi/package.j
 
 const PI_INSTALL_HINT: &str = "tip: to get extension and skill updates automatically, install the pi package instead: pi install git:github.com/ractive/hyalo";
 
-const CLAUDE_MD_HINT: &str = "Use `hyalo` CLI (not Read/Grep/Glob) for all markdown knowledgebase operations.\n\
+const CLAUDE_MD_HINT: &str = "Use `hyalo` CLI for the markdown knowledgebase operations it covers (search, frontmatter, tags, tasks, links, moves, lint, new notes from a schema type with `hyalo new`). Use Read, Edit and Write directly for body prose changes, other new files, and anything hyalo does not cover.\n\
 Examples: `hyalo find --property status=planned --format text`, `hyalo find \"search text\"`, `hyalo find --property 'title~=pattern'`.\n\
 Run `hyalo --help` for usage. Use `--format text` for compact LLM-friendly output.";
 
@@ -2632,6 +2632,26 @@ mod tests {
         .unwrap();
         assert!(rule_content.contains("my-notes/**"));
         assert!(!rule_content.contains("hyalo-knowledgebase/**"));
+    }
+
+    #[test]
+    fn run_init_rule_names_the_vault_dir_in_its_prose() {
+        // The rule file lives in `.claude/rules/`, so "this directory" names
+        // nothing: the sentence that scopes the rule has to carry the vault dir.
+        let tmp = tempfile::TempDir::new().unwrap();
+
+        run_init_in(Some("my-notes"), true, false, None, tmp.path()).unwrap();
+
+        let rule_content = fs::read_to_string(
+            tmp.path()
+                .join(".claude")
+                .join("rules")
+                .join("knowledgebase.md"),
+        )
+        .unwrap();
+        assert!(rule_content.contains("the markdown files under `my-notes/`"));
+        assert!(!rule_content.contains("in this directory"));
+        assert!(!rule_content.contains("hyalo-knowledgebase"));
     }
 
     #[test]

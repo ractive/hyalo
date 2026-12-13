@@ -39,12 +39,6 @@ channels; immutable package versions cannot be replaced. Completing a partial
 release at an existing version is only appropriate for the same source and
 artifacts, using the publication workflow's existing-version checks.
 
-The 2026-09-13 dogfood found exactly this split: GitHub's latest was 0.21.0,
-npm already shipped 0.23.0, and `CHANGELOG.md` had both a dated `[0.23.0]`
-section and substantial `[Unreleased]` content. Releasing the new work therefore
-needs a new version (0.24.0 for the current feature-bearing changes), preserving
-the existing 0.23.0 history. Recheck registry state when actually releasing.
-
 Then run the read-only preflight — it checks branch/clean/sync, the 3-spot version
 match, that the tag doesn't exist, the changelog state (pre- vs
 post-rotation), changelog-profile lint, and gh auth:
@@ -131,10 +125,9 @@ gh run list --workflow release.yml --limit 1   # then: gh run watch <id>
 With every input left at its default, a `workflow_dispatch` run builds and
 tests every target, including the musl tests that run through cross's
 `/qemu-runner` and that PR CI never runs, and only dry-runs publishing
-(`dry-run-summary`). Create the release only after it is green. On 0.26.0 a
-published release failed in the musl build (five tests took the runner for
-hyalo; PR #426 runs the binary directly), was left as an assetless "Latest" that the
-`setup-hyalo` CI step installs, and had to be deleted and re-cut.
+(`dry-run-summary`). Create the release only after it is green: a published
+release whose build fails stays as an assetless "Latest" that the
+`setup-hyalo` CI step installs, and has to be deleted and re-cut.
 
 ## 5. Create the release (curated notes + auto-notes)
 
@@ -149,8 +142,7 @@ gh release create vX.Y.Z --notes-file /tmp/relnotes.md --generate-notes
 ```
 
 The `notes` mode fails loudly (exit 1) if the `[X.Y.Z]` section is missing
-or empty — never publish with an empty notes file. (If `hyalo changelog
-show <version>` exists by now, prefer it.)
+or empty — never publish with an empty notes file.
 
 ## 6. Watch the pipeline and verify
 
@@ -159,8 +151,8 @@ show <version>` exists by now, prefer it.)
   Homebrew, winget, SBOMs, provenance, SHA256SUMS).
 - `gh release view vX.Y.Z` — assets present, notes render with the curated
   section on top.
-- **Verify crates publication.** The shared release workflow at `v0.2.0`
-  publishes the configured crates automatically through its `crates-io` job.
+- **Verify crates publication.** The shared release workflow publishes the
+  configured crates automatically through its `crates-io` job.
   Confirm that job passes and all three target versions exist on crates.io.
   `publish-crates.yml` is the manual recovery path, not an additional mandatory
   publication: if recovery is needed, dispatch

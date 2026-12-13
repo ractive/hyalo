@@ -1,5 +1,5 @@
 # Agents
-Delegate the work to agents whenever possible to avoid automatic context compaction.
+Delegate when the work splits into sizeable independent pieces (parallel research, separable crates or modules, a review that should not be anchored on your own reading) or when the reading alone would fill the main context. Give each agent a narrow brief and take back a compact result. Do small or tightly coupled changes directly.
 
 # Documentation
 
@@ -43,7 +43,7 @@ Use the rust-analyzer-lsp language server plugin for code intelligence: analyzin
 Run "cargo check" before using it to update its indexes, after changing *.rs files.
 
 ## Code Quality Gates
-Make the code unit testable. Add tests if feasible. Add e2e tests for all commands/subcommands.
+Make the code unit testable. Add unit tests for new logic and e2e tests for all commands/subcommands.
 
 Performance is key. Optimize the code to not read whole files into memory if not needed, but process them as streams if possible.
 
