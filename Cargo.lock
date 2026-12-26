@@ -324,7 +324,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tinytemplate",
- "walkdir",
+ "walkdir 2.5.1",
 ]
 
 [[package]]
@@ -757,7 +757,7 @@ dependencies = [
  "memchr",
  "regex-automata",
  "same-file",
- "walkdir",
+ "walkdir 2.5.1",
  "winapi-util",
 ]
 
@@ -943,7 +943,7 @@ dependencies = [
  "serde_yaml",
  "thiserror 1.0.69",
  "toml 0.5.11",
- "walkdir",
+ "walkdir 2.5.1",
 ]
 
 [[package]]
@@ -960,7 +960,7 @@ dependencies = [
  "serde_json",
  "thiserror 1.0.69",
  "toml 0.5.11",
- "walkdir",
+ "walkdir 2.5.1",
 ]
 
 [[package]]
@@ -1695,12 +1695,24 @@ dependencies = [
 
 [[package]]
 name = "walkdir"
-version = "2.5.0"
+version = "2.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "29790946404f91d9c5d06f9874efddea1dc06c5efe94541a7d6863108e3a5e4b"
+checksum = "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403"
 dependencies = [
  "same-file",
  "winapi-util",
+]
+
+[[package]]
+name = "walkdir"
+version = "3.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d99cfc326f8bdfc7d9b8db9c2f02873a493eb56853f75a568893b4a9eaa843c2"
+dependencies = [
+ "cc",
+ "libc",
+ "same-file",
+ "windows-sys",
 ]
 
 [[package]]
@@ -1826,7 +1838,7 @@ dependencies = [
  "syn 3.0.10",
  "tempfile",
  "toml 1.2.3+spec-1.1.0",
- "walkdir",
+ "walkdir 3.1.1",
 ]
 
 [[package]]
