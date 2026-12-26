@@ -20,7 +20,7 @@ strsim = { workspace = true }
 hyalo-core = { workspace = true }
 
 # Markdown linting engine
-mdbook-lint-core = "0.16"
+mdbook-lint-core = "0.17"
 mdbook-lint-rulesets = { version = "0.16", default-features = false, features = ["standard"] }
 # Only AST node types are used; defaults pull in an unused CLI/highlighter and
 # syntect's unmaintained bincode/yaml-rust dependencies.
